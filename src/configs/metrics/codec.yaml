@@ -1,0 +1,18 @@
+train:
+  - _target_: src.metrics.CodecMSEMetric
+    name: "train_mse"
+  - _target_: src.metrics.CodebookPerplexityMetric
+    name: "train_perplexity"
+    codebook_size: ${model.codebook_size}
+inference:
+  - _target_: src.metrics.CodecMSEMetric
+    name: "mse"
+  - _target_: src.metrics.CodebookPerplexityMetric
+    name: "perplexity"
+    codebook_size: ${model.codebook_size}
+  - _target_: src.metrics.STOIMetric
+    name: "stoi"
+    sample_rate: 16000
+  - _target_: src.metrics.NISQAMetric
+    name: "nisqa"
+    sample_rate: 16000

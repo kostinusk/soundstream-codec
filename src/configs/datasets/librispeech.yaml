@@ -1,0 +1,10 @@
+train:
+  _target_: src.datasets.LibriSpeechDataset
+  name: "LibriSpeech/train-clean-100"
+  size: 8000
+  instance_transforms: ${transforms.instance_transforms.train}
+test:
+  _target_: src.datasets.LibriSpeechDataset
+  name: "LibriSpeech/test-clean"
+  size: 8000
+  instance_transforms: ${transforms.instance_transforms.inference}

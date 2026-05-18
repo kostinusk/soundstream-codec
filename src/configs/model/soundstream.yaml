@@ -1,0 +1,6 @@
+_target_: src.model.SoundStreamModel
+C: 32
+D: 128
+num_quantizers: 8
+codebook_size: 1024
+rvq_iters: 15

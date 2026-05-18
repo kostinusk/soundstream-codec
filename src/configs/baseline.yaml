@@ -1,0 +1,50 @@
+defaults:
+  - model: soundstream
+  - writer: wandb
+  - metrics: codec
+  - datasets: librispeech
+  - dataloader: librispeech
+  - transforms: example_only_batch
+  - _self_
+writer:
+  loss_names: ["loss", "recon_loss", "commitment_loss", "codebook_loss", "g_adv_loss", "g_feat_loss", "d_loss"]
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 1e-4
+discriminator:
+  stft:
+    _target_: src.model.STFTDiscriminator
+    C: 32
+    w: 1024
+    h: 256
+  wave:
+    _target_: src.model.WaveformDiscriminator
+    C: 16
+d_optimizer:
+  _target_: torch.optim.Adam
+  lr: 1e-4
+  betas: [0.5, 0.999]
+lr_scheduler: null
+loss_function:
+  _target_: src.loss.CodecLoss
+  lambda_rec: 1
+  lambda_commit: 0.5
+  lambda_codebook: 0.5
+  n_mels: 64
+trainer:
+  log_step: 50
+  n_epochs: 100
+  epoch_len: 500
+  device_tensors: ["data_object", "labels"] # which tensors should be on device (ex. GPU)
+  resume_from: null # null or path to the checkpoint dir with *.pth and config.yaml
+  device: auto # device name or "auto"
+  override: False # if True, will override the previous run with the same name
+  monitor: "min test_loss" # "off" or "max/min metric_name", i.e. our goal is to maximize/minimize metric
+  save_period: 5 # checkpoint each save_period epochs in addition to the best epoch
+  early_stop: ${trainer.n_epochs} # epochs for early stopping
+  save_dir: "saved"
+  seed: 1
+  lambda_adv: 0.5
+  lambda_feat: 40
+  max_grad_norm: 10
+  slow_eval_every: 1
