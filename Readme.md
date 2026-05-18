@@ -5,9 +5,9 @@
 ## Установка
 
 ```
-git clone https://github.com/kostinusk/soundstream1.git
-cd soundstream1
-pip install -r requirements.txt
+!git clone https://github.com/kostinusk/soundstream1.git
+!cd soundstream1
+!pip install -r requirements.txt
 ```
 
 ## Установка датасета
@@ -35,6 +35,10 @@ LIBRISPEECH("data", url="test-clean", download=True)
 !python3 inference.py model=soundstream metrics=codec inferencer.from_pretrained=saved/<run_name>/model_best.pth
 ```
 
+Для обучения с Comet нужно добавить .env файл формата
+```
+COMET_API_KEY=<YOUR_API_FROM_COMET>
+```
 ## Скачать готовый чекпоинт
 
 ```
@@ -43,7 +47,7 @@ from huggingface_hub import hf_hub_download
 hf_hub_download(
     repo_id="kostyanbtw/soundstream-v4",
     filename="model_best.pth",
-    local_dir="YOUR_LOCAL_DIR", 
+    local_dir="<YOUR_LOCAL_DIR>", 
 )
 
 ```
@@ -51,6 +55,7 @@ hf_hub_download(
 ## Demo
 
 В корне проекта лежит файл demo.ipynb. Он скачивает и запускает инференс на моем лучшем чекпоинте на всем тесте. Показывает на скачанном аудио качество реконструкции. Сделан под запуск на T4 Colab
+
 
 
 
