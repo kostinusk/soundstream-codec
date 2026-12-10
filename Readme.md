@@ -5,8 +5,8 @@
 ## Установка
 
 ```
-!git clone https://github.com/kostinusk/soundstream1.git
-!cd soundstream1
+!git clone https://github.com/kostinusk/soundstream-codec.git
+!cd soundstream-codec
 !pip install -r requirements.txt
 ```
 
